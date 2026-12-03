@@ -170,11 +170,15 @@ KeyBpmEditor::KeyBpmEditor (KeyBpmProcessor& p) : AudioProcessorEditor (&p), pro
     browseBtn.onClick = [this]
     {
         chooser = std::make_unique<FileChooser> (th ("เลือกไฟล์เสียง"), File(), "*.mp3;*.wav;*.flac;*.ogg;*.m4a;*.aiff");
+
+        SafePointer<KeyBpmEditor> safe (this);
+
         chooser->launchAsync (FileBrowserComponent::openMode | FileBrowserComponent::canSelectFiles,
-                              [safe = SafePointer<KeyBpmEditor> (this)] (const FileChooser& fc)
+                              [safe] (const FileChooser& fc)
                               {
-                                  if (safe != nullptr && fc.getResult().existsAsFile())
-                                      safe->startJob (fc.getResult().getFullPathName());
+                                  auto file = fc.getResult();
+                                  if (safe != nullptr && file.existsAsFile())
+                                      safe->startJob (file.getFullPathName());
                               });
     };
     halfBtn.onClick   = [this] { scaleBpm (0.5); };
