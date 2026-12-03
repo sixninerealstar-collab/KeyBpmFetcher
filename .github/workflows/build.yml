@@ -1,12 +1,9 @@
-# สร้างตัวติดตั้ง .exe บน GitHub โดยไม่ต้องลง Visual Studio เอง
-# วิธีใช้: อัปโหลดโปรเจกต์นี้ขึ้น GitHub > แท็บ Actions > Build Windows installer > Run workflow
-# เสร็จแล้วดาวน์โหลดไฟล์จาก Artifacts
 name: Build Windows installer
 on: workflow_dispatch
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
 
